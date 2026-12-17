@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destination Details | Explore Ara</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #faf9f6;
+  color: #222;
+}
+
+/* NAVIGATION */
+nav {
+  padding: 18px 8%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px #0000000b;
+}
+
+.logo {
+  color: #176b52;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #176b52;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-actions a,
+.nav-actions button {
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-btn {
+  background: #e8f2ed;
+  color: #176b52;
+}
+
+.login-btn {
+  background: white;
+  color: #176b52;
+  border: 1px solid #176b52 !important;
+}
+
+.join-btn {
+  background: #176b52;
+  color: white;
+}
+
+.nav-actions a:hover,
+.nav-actions button:hover {
+  opacity: 0.85;
+}
+
+/* HERO */
+.hero {
+  height: 380px;
+  background: linear-gradient(#0005,#0008),
+  url("https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1600")
+  center/cover;
+  display: flex;
+  align-items: end;
+  padding: 50px 8%;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 42px;
+}
+
+/* CONTENT */
+.container {
+  padding: 45px 8%;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 35px;
+}
+
+h2 {
+  margin-bottom: 18px;
+}
+
+.description {
+  color: #666;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.details {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  height: fit-content;
+  box-shadow: 0 5px 20px #0000000b;
+}
+
+.details p {
+  margin: 15px 0;
+  color: #555;
+}
+
+.details a {
+  color: #176b52;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.map {
+  margin-top: 35px;
+}
+
+.map iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 12px;
+}
+
+footer {
+  background: #123d32;
+  color: white;
+  padding: 35px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media(max-width:700px) {
+  .info {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    height: 300px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .container {
+    padding: 30px 6%;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+}
+
+@media(max-width:450px) {
+  nav {
+    padding: 15px 5%;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .nav-actions a,
+  .nav-actions button {
+    padding: 9px 11px;
+  }
+}
+</style>
+<link rel="stylesheet" href="auth-nav.css">
+<link rel="stylesheet" href="/site-live.css">
+</head>
+
+<body>
+
+<!-- COMMON NAVIGATION -->
+<nav>
+
+  <a href="index.html" class="logo">EXPLORE ARA.</a>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#categories">Categories</a>
+    <a href="places.html">Places</a>
+    <a href="index.html#food">Food</a>
+    <a href="index.html#hotels">Hotels</a>
+    <a href="index.html#events">Events</a>
+  </div>
+
+  <div class="nav-actions">
+    <a href="/my-places.html" class="join-btn" data-my-places hidden>My Places / Add Place</a>
+    <a href="/admin.html" class="admin-btn" data-admin hidden>Admin Panel</a>
+    <a href="/approvals.html" class="admin-btn" data-approvals hidden>Approvals</a>
+    <a href="/users.html" class="admin-btn" data-manage-users hidden>Manage Users</a>
+    <a href="login.html" class="login-btn" data-login>Login</a>
+    <a href="login.html?mode=signup" class="join-btn" data-signup>Join Us</a>
+    <span data-user hidden></span>
+    <button type="button" class="login-btn" data-logout hidden>Logout</button>
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <h1 id="placeTitle">Loading...</h1>
+</header>
+
+<main class="container">
+
+  <div class="info">
+
+    <div>
+      <h2>About This Place</h2>
+
+      <p class="description" id="description">
+        Loading destination information...
+      </p>
+
+      <h2>Photo Gallery</h2>
+
+      <div class="gallery" id="gallery">
+        <p>Loading image...</p>
+      </div>
+
+      <div class="map" id="mapSection">
+        <h2>Location</h2>
+
+        <iframe
+          id="mapFrame"
+          loading="lazy"
+          title="Destination map">
+        </iframe>
+      </div>
+    </div>
+
+    <aside class="details">
+
+      <h2>Destination Info</h2>
+
+      <p>
+        <b>Category:</b>
+        <span id="category">Loading...</span>
+      </p>
+
+      <p>
+        <b>Location:</b>
+        <span id="location">Loading...</span>
+      </p>
+
+      <p>
+        <b>District:</b> Bhojpur, Bihar
+      </p>
+
+      <p>
+        <a
+          id="directionLink"
+          target="_blank"
+          rel="noopener noreferrer">
+          Get Directions →
+        </a>
+      </p>
+
+      <a href="places.html">← Back to Places</a>
+
+    </aside>
+
+  </div>
+
+</main>
+
+<footer>
+  <h3>EXPLORE ARA.</h3>
+  <p>Discover Ara. Experience Bhojpur.</p>
+</footer>
+
+<script>
+
+const API_URL = "/api/places";
+
+const params = new URLSearchParams(window.location.search);
+const id = Number(params.get("id"));
+
+const placeTitle = document.getElementById("placeTitle");
+const description = document.getElementById("description");
+const category = document.getElementById("category");
+const locationElement = document.getElementById("location");
+const gallery = document.getElementById("gallery");
+const mapFrame = document.getElementById("mapFrame");
+const directionLink = document.getElementById("directionLink");
+const hero = document.getElementById("hero");
+const mapSection = document.getElementById("mapSection");
+
+function showError(message) {
+
+    placeTitle.textContent = "Destination Not Found";
+    description.textContent = message;
+    category.textContent = "Not available";
+    locationElement.textContent = "Not available";
+
+    gallery.innerHTML = "";
+    gallery.style.display = "none";
+
+    mapSection.style.display = "none";
+    directionLink.style.display = "none";
+
+    hero.style.backgroundImage =
+        "linear-gradient(#0005,#0008), url('https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1600')";
+}
+
+function isValidImageURL(value) {
+
+    try {
+        const url = new URL(value);
+
+        return (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        );
+
+    } catch {
+        return false;
+    }
+}
+
+async function loadDestination() {
+
+    if (!Number.isInteger(id) || id <= 0) {
+        showError("Invalid destination ID.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/${encodeURIComponent(id)}`
+        );
+
+        let place;
+
+        try {
+            place = await response.json();
+        } catch {
+            throw new Error("Invalid server response.");
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                place.message || "Destination not found."
+            );
+        }
+
+        if (!place || !place.id) {
+            throw new Error("Destination not found.");
+        }
+
+        document.title =
+            `${place.name || "Destination"} | Explore Ara`;
+
+        placeTitle.textContent =
+            place.name || "Unnamed Place";
+
+        description.textContent =
+            place.description || "No description available.";
+
+        category.textContent =
+            place.category_name || "General";
+
+        locationElement.textContent =
+            place.location || "Not available";
+
+        const mapQuery = [
+            place.name,
+            place.location,
+            "Bhojpur Bihar"
+        ].filter(Boolean).join(", ");
+
+        mapFrame.src =
+            "https://www.google.com/maps?q=" +
+            encodeURIComponent(mapQuery) +
+            "&output=embed";
+
+        directionLink.href =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(mapQuery);
+
+        gallery.innerHTML = "";
+        gallery.style.display = "grid";
+
+        const imageURL = String(
+            place.image_url || ""
+        ).trim();
+
+        if (imageURL && isValidImageURL(imageURL)) {
+
+            const img = document.createElement("img");
+
+            img.src = imageURL;
+            img.alt = place.name || "Destination image";
+            img.loading = "lazy";
+
+            img.onerror = function() {
+
+                gallery.innerHTML =
+                    "<p>Image could not be loaded.</p>";
+
+                hero.style.backgroundImage =
+                    "linear-gradient(#0005,#0008), url('https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1600')";
+            };
+
+            gallery.appendChild(img);
+
+            hero.style.backgroundImage =
+                `linear-gradient(#0005,#0008), url("${imageURL}")`;
+
+        } else {
+
+            gallery.innerHTML =
+                "<p>No photo available for this destination.</p>";
+
+        }
+
+    } catch (error) {
+
+        console.error("Destination error:", error);
+
+        showError(
+            error.message ||
+            "Unable to load destination. Please check your server connection."
+        );
+
+    }
+}
+
+loadDestination();
+
+</script>
+
+<script src="auth-nav.js" defer></script>
+<script src="/site-live.js" defer></script>
+</body>
+</html>

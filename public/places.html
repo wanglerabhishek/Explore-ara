@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore Places | Explore Ara</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #faf9f6;
+    color: #222;
+}
+
+/* NAVBAR */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 10px #00000008;
+}
+
+.logo {
+    color: #176b52;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #176b52;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.login-btn, .join-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.login-btn {
+    background: #f0f4f1;
+    color: #176b52;
+}
+
+.join-btn {
+    background: #176b52;
+    color: white;
+}
+
+.admin-btn {
+    padding: 11px 18px;
+    background: #123d32;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    transition: .3s;
+}
+
+.admin-btn:hover {
+    background: #176b52;
+    color: white;
+}
+
+/* HEADER */
+.header {
+    padding: 65px 8%;
+    background: #174f40;
+    color: white;
+}
+
+.header h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.header p {
+    color: #d7e8df;
+    line-height: 1.6;
+}
+
+/* MAIN */
+.container {
+    padding: 50px 8%;
+}
+
+/* SEARCH */
+.search {
+    margin-bottom: 25px;
+}
+
+.search input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline-color: #176b52;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #176b52;
+    color: white;
+    border-color: #176b52;
+}
+
+/* STATUS */
+.status {
+    margin-bottom: 20px;
+    color: #666;
+}
+
+/* PLACES GRID */
+.places {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px #0000000c;
+    transition: transform .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #e5e5e5;
+}
+
+.content {
+    padding: 20px;
+}
+
+.content small {
+    color: #176b52;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.content h3 {
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.content p {
+    color: #777;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.content button {
+    margin-top: 18px;
+    background: #176b52;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.content button:hover {
+    background: #124d3c;
+}
+
+/* EMPTY */
+.empty {
+    display: none;
+    padding: 40px;
+    text-align: center;
+    color: #777;
+}
+
+/* FOOTER */
+footer {
+    background: #142d2a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .nav-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media(max-width: 900px) {
+    .places {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .places {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        padding: 30px 5%;
+    }
+}
+</style>
+<link rel="stylesheet" href="auth-nav.css">
+<link rel="stylesheet" href="/site-live.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <a href="index.html" class="logo">
+        EXPLORE ARA.
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="places.html">Places</a>
+        <a href="index.html#food">Food</a>
+        <a href="index.html#hotels">Hotels</a>
+        <a href="index.html#events">Events</a>
+    </div>
+
+    <div class="nav-actions">
+    <a href="/my-places.html" class="join-btn" data-my-places hidden>My Places / Add Place</a>
+    <a href="/admin.html" class="admin-btn" data-admin hidden>Admin Panel</a>
+    <a href="/approvals.html" class="admin-btn" data-approvals hidden>Approvals</a>
+    <a href="/users.html" class="admin-btn" data-manage-users hidden>Manage Users</a>
+    <a href="login.html" class="login-btn" data-login>Login</a>
+    <a href="login.html?mode=signup" class="join-btn" data-signup>Join Us</a>
+    <span data-user hidden></span>
+    <button type="button" class="login-btn" data-logout hidden>Logout</button>
+  </div>
+
+</nav>
+
+<!-- HEADER -->
+<header class="header">
+    <h1>Explore Amazing Places</h1>
+    <p>Discover the history, culture and beauty of Bhojpur.</p>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="search">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search destinations..."
+            autocomplete="off"
+        >
+    </div>
+
+    <div class="filters">
+
+        <button class="active" data-category="all">
+            All Places
+        </button>
+
+        <button data-category="historical">
+            Historical
+        </button>
+
+        <button data-category="religious">
+            Religious
+        </button>
+
+        <button data-category="educational">
+            Educational
+        </button>
+
+        <button data-category="food">
+            Food
+        </button>
+
+        <button data-category="hotels">
+            Hotels
+        </button>
+
+        <button data-category="shops">Shops</button>
+
+        <button data-category="tourism">
+            Tourism
+        </button>
+
+    </div>
+
+    <p class="status" id="status">
+        Loading places...
+    </p>
+
+    <div class="places" id="places"></div>
+
+    <div class="empty" id="empty">
+        <h3>No places found!</h3>
+        <p>Try another search or category.</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Explore Ara. All Rights Reserved.</p>
+</footer>
+
+<script>
+"use strict";
+
+const API_URL = "/api/places";
+
+let allPlaces = [];
+let selectedCategory = "all";
+
+/* CATEGORY IMAGES */
+const categoryImages = {
+
+    historical:
+    "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=900",
+
+    religious:
+    "https://images.unsplash.com/photo-1548013146-72479768bada?w=900",
+
+    educational:
+    "https://images.unsplash.com/photo-1562774053-701939374585?w=900",
+
+    food:
+    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900",
+
+    hotels:
+    "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900",
+
+    tourism:
+    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
+
+};
+
+const defaultImage =
+"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900";
+
+/* NORMALIZE CATEGORY */
+function normalizeCategory(category) {
+
+    return String(category || "")
+        .trim()
+        .toLowerCase();
+
+}
+
+/* CHECK IMAGE URL */
+function isValidImageURL(value) {
+
+    try {
+
+        const url = new URL(value);
+
+        return (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        );
+
+    } catch {
+
+        return false;
+
+    }
+
+}
+
+/* GET IMAGE */
+function getPlaceImage(place) {
+
+    const imageUrl = String(
+        place.image_url || ""
+    ).trim();
+
+    if (imageUrl && isValidImageURL(imageUrl)) {
+        return imageUrl;
+    }
+
+    const category = normalizeCategory(
+        place.category_name
+    );
+
+    return categoryImages[category] || defaultImage;
+
+}
+
+/* LOAD PLACES FROM DATABASE */
+async function loadPlaces() {
+
+    const container = document.getElementById("places");
+    const status = document.getElementById("status");
+    const empty = document.getElementById("empty");
+
+    status.textContent = "Loading places...";
+    container.replaceChildren();
+    empty.style.display = "none";
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        let places;
+
+        try {
+            places = await response.json();
+        } catch {
+            throw new Error("Invalid server response.");
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                places.message || "Unable to load places."
+            );
+        }
+
+        if (!Array.isArray(places)) {
+            throw new Error("Invalid API response.");
+        }
+
+        allPlaces = places;
+
+        displayPlaces();
+
+    } catch(error) {
+
+        console.error("Loading error:", error);
+
+        status.textContent =
+            "Unable to connect to server. Please check your backend.";
+
+        empty.style.display = "block";
+
+        empty.querySelector("h3").textContent =
+            "Unable to load places";
+
+        empty.querySelector("p").textContent =
+            error.message;
+
+    }
+
+}
+
+/* OPEN PLACE DETAILS */
+function openPlace(id) {
+
+    const placeId = Number(id);
+
+    if (!Number.isInteger(placeId) || placeId <= 0) {
+
+        alert("Invalid place ID. Please check the database.");
+
+        return;
+
+    }
+
+    window.location.href =
+        `place-details.html?id=${encodeURIComponent(placeId)}`;
+
+}
+
+/* DISPLAY PLACES */
+function displayPlaces() {
+
+    const container = document.getElementById("places");
+    const empty = document.getElementById("empty");
+
+    const searchValue = document
+        .getElementById("search")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const filteredPlaces = allPlaces.filter(place => {
+
+        const category = normalizeCategory(
+            place.category_name
+        );
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            category === selectedCategory;
+
+        const searchableText = [
+            place.name,
+            place.description,
+            place.location,
+            place.category_name
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+            searchableText.includes(searchValue);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    container.replaceChildren();
+
+    if (filteredPlaces.length === 0) {
+
+        empty.style.display = "block";
+
+        empty.querySelector("h3").textContent =
+            "No places found!";
+
+        empty.querySelector("p").textContent =
+            "Try another search or category.";
+
+    } else {
+
+        empty.style.display = "none";
+
+    }
+
+    filteredPlaces.forEach(place => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        /* IMAGE */
+        const img = document.createElement("img");
+
+        img.src = getPlaceImage(place);
+        img.alt = place.name || "Place image";
+        img.loading = "lazy";
+
+        img.onerror = function() {
+
+            this.onerror = null;
+
+            if (this.src !== defaultImage) {
+                this.src = defaultImage;
+            } else {
+                this.style.display = "none";
+            }
+
+        };
+
+        /* CONTENT */
+        const content = document.createElement("div");
+        content.className = "content";
+
+        const category = document.createElement("small");
+
+        category.textContent =
+            place.category_name || "General";
+
+        const title = document.createElement("h3");
+
+        title.textContent =
+            place.name || "Unnamed Place";
+
+        const description = document.createElement("p");
+
+        description.textContent =
+            place.description ||
+            "Discover this destination in Ara.";
+
+        const location = document.createElement("p");
+
+        const bold = document.createElement("b");
+
+        bold.textContent = "Location: ";
+
+        location.appendChild(bold);
+
+        location.appendChild(
+            document.createTextNode(
+                place.location || "Not available"
+            )
+        );
+
+        /* VIEW DETAILS BUTTON */
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = "View Details →";
+
+        button.addEventListener("click", function() {
+
+            openPlace(place.id);
+
+        });
+
+        content.append(
+            category,
+            title,
+            description,
+            location,
+            button
+        );
+
+        card.append(img, content);
+
+        container.appendChild(card);
+
+    });
+
+    document.getElementById("status").textContent =
+        `${filteredPlaces.length} places found`;
+
+}
+
+/* SEARCH */
+document.getElementById("search")
+.addEventListener("input", displayPlaces);
+
+/* CATEGORY FILTER */
+document.querySelectorAll(".filters button")
+.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".filters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        selectedCategory = this.dataset.category;
+
+        displayPlaces();
+
+    });
+
+});
+
+/* INITIAL LOAD */
+loadPlaces();
+
+</script>
+
+<script src="auth-nav.js" defer></script>
+<script src="/site-live.js" defer></script>
+</body>
+</html>

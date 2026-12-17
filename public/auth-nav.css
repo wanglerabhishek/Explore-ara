@@ -1,0 +1,441 @@
+
+/* ==========================================
+   EXPLORE ARA - ACCOUNT ROLE THEMES
+========================================== */
+
+/* NORMAL USER - GREEN */
+
+:root {
+    --role-primary: #176b52;
+    --role-dark: #123d32;
+    --role-soft: #eaf5ef;
+    --role-bg: #faf9f6;
+    --role-ink: #21332c;
+    --role-line: #dbe8e1;
+    --role-detail: #176b52;
+}
+
+/* ADMIN - BLUE */
+
+:root[data-account-role="admin"] {
+    --role-primary: #235da4;
+    --role-dark: #183653;
+    --role-soft: #e9f1fd;
+    --role-bg: #f3f7fc;
+    --role-ink: #1c3048;
+    --role-line: #ccdcef;
+    --role-detail: #235da4;
+}
+
+/* SUPER ADMIN - PURPLE & GOLD */
+
+:root[data-account-role="super_admin"] {
+    --role-primary: #6840a4;
+    --role-dark: #2d1948;
+    --role-soft: #f0e9fa;
+    --role-bg: #f8f5fc;
+    --role-ink: #302044;
+    --role-line: #ded1ef;
+    --role-detail: #79531d;
+}
+
+
+/* ==========================================
+   COMMON NAVBAR
+========================================== */
+
+.nav-actions [hidden] {
+    display: none !important;
+}
+
+.nav-actions {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+
+/* ==========================================
+   PROFILE DROPDOWN
+========================================== */
+
+.profile-dropdown {
+    position: relative;
+    max-width: 100%;
+    z-index: 1001;
+}
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    background: var(--role-soft);
+    border: 1px solid var(--role-line);
+    border-radius: 12px;
+    padding: 8px 13px;
+    color: var(--role-primary);
+    transition: background 0.2s ease;
+}
+
+.profile-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.profile-trigger::marker {
+    content: "";
+}
+
+.profile-trigger:hover {
+    background: var(--role-line);
+}
+
+
+/* PROFILE ICON */
+
+.profile-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--role-primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+
+/* USER NAME AND ROLE */
+
+.profile-label {
+    display: grid;
+    gap: 1px;
+    line-height: 1.3;
+    min-width: 0;
+}
+
+.profile-role {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--role-detail);
+}
+
+.nav-actions [data-user] {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--role-primary);
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-arrow {
+    margin-left: 4px;
+    transition: transform 0.2s ease;
+}
+
+.profile-dropdown[open] .profile-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* ==========================================
+   ROLE BASED WEBSITE THEME
+========================================== */
+
+html[data-account-role] body {
+    background-color: var(--role-bg);
+    color: var(--role-ink);
+}
+
+html[data-account-role] nav {
+    border-bottom: 3px solid var(--role-primary);
+}
+
+html[data-account-role] .logo,
+html[data-account-role] .eyebrow,
+html[data-account-role] .section-heading a,
+html[data-account-role] .section-heading span,
+html[data-account-role] .card-content small,
+html[data-account-role] .content small,
+html[data-account-role] .user-stats strong {
+    color: var(--role-primary);
+}
+
+
+/* ROLE BASED BUTTONS */
+
+html[data-account-role] .join-btn,
+html[data-account-role] .search button,
+html[data-account-role] .card-content button,
+html[data-account-role] .content button,
+html[data-account-role] main button:not(.danger)
+:not(.delete-btn):not(.cancel-btn):not(.secondary) {
+    background-color: var(--role-primary);
+    color: white;
+}
+
+html[data-account-role] .secondary,
+html[data-account-role] .login-btn {
+    background: var(--role-soft);
+    color: var(--role-primary);
+}
+
+
+/* ADMIN BUTTON - OUTSIDE DROPDOWN ONLY */
+
+html[data-account-role]
+.admin-btn:not(.profile-menu *) {
+    background: var(--role-dark) !important;
+    color: white;
+}
+
+
+/* PANELS AND CARDS */
+
+html[data-account-role] .panel,
+html[data-account-role] .user-stats > div {
+    border-color: var(--role-line);
+}
+
+
+/* CATEGORY FILTER */
+
+html[data-account-role] .category.active,
+html[data-account-role] .filters button.active {
+    border-color: var(--role-primary);
+    background: var(--role-soft);
+    color: var(--role-primary);
+}
+
+
+/* FOOTER AND HEADER */
+
+html[data-account-role] footer {
+    background: var(--role-dark);
+    color: white;
+}
+
+html[data-account-role] .header {
+    background: var(--role-dark);
+}
+
+
+/* ==========================================
+   SUPER ADMIN SPECIAL THEME
+========================================== */
+
+html[data-account-role="super_admin"] nav {
+    background: #2d1948;
+    border-bottom-color: #c5a25f;
+}
+
+html[data-account-role="super_admin"] nav .logo,
+html[data-account-role="super_admin"] nav .nav-links a {
+    color: #f4e2b6;
+}
+
+html[data-account-role="super_admin"] .profile-trigger {
+    border-color: #c5a25f;
+    background: #f9f0da;
+    color: #563b13;
+}
+
+html[data-account-role="super_admin"] .profile-trigger:hover {
+    background: #f4e5be;
+}
+
+html[data-account-role="super_admin"] .profile-icon {
+    background: #6840a4;
+    color: white;
+}
+
+html[data-account-role="super_admin"] .eyebrow {
+    color: #79531d;
+}
+
+
+/* ==========================================
+   DROPDOWN MENU - FIXED FOR ALL ROLES
+========================================== */
+
+html[data-account-role] .nav-actions .profile-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 2000;
+
+    width: 250px;
+    max-width: calc(100vw - 24px);
+
+    padding: 8px;
+    background: #ffffff !important;
+    border: 1px solid var(--role-line) !important;
+    border-radius: 14px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+}
+
+
+/* HIDE CLOSED DROPDOWN */
+
+.profile-dropdown:not([open]) .profile-menu {
+    display: none;
+}
+
+
+/* DROPDOWN LINKS AND BUTTONS */
+
+html[data-account-role] .nav-actions .profile-menu
+:is(a, button):not([hidden]) {
+
+    display: block;
+    width: 100%;
+
+    background: #ffffff !important;
+    color: var(--role-ink) !important;
+
+    border: none !important;
+    box-shadow: none !important;
+
+    margin: 3px 0;
+    padding: 12px 14px;
+
+    text-align: left;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+
+/* ROLE BASED HOVER EFFECT */
+
+html[data-account-role] .nav-actions .profile-menu
+:is(a, button):not([hidden]):hover {
+
+    background: var(--role-soft) !important;
+    color: var(--role-primary) !important;
+}
+
+
+/* CURRENT ACTIVE PAGE */
+
+html[data-account-role] .nav-actions .profile-menu
+:is(a, button):not([hidden])
+:is([aria-current="page"], .active) {
+
+    background: var(--role-soft) !important;
+    color: var(--role-primary) !important;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   DROPDOWN ICONS
+========================================== */
+
+.profile-menu [data-my-places]::before {
+    content: "＋";
+    margin-right: 9px;
+}
+
+.profile-menu [data-admin]::before {
+    content: "▦";
+    margin-right: 9px;
+}
+
+.profile-menu [data-approvals]::before {
+    content: "✓";
+    margin-right: 9px;
+}
+
+.profile-menu [data-manage-users]::before {
+    content: "☷";
+    margin-right: 9px;
+}
+
+
+/* ==========================================
+   LOGOUT BUTTON
+========================================== */
+
+html[data-account-role] .nav-actions .profile-menu
+[data-logout]:not([hidden]) {
+
+    background: #ffffff !important;
+    color: #a73636 !important;
+
+    border-top: 1px solid var(--role-line) !important;
+
+    margin-top: 8px;
+    padding-top: 14px;
+}
+
+.profile-menu [data-logout]::before {
+    content: "↪";
+    margin-right: 9px;
+}
+
+html[data-account-role] .nav-actions .profile-menu
+[data-logout]:not([hidden]):hover {
+
+    background: #fcebea !important;
+    color: #a73636 !important;
+}
+
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.profile-trigger:focus-visible,
+.profile-menu :focus-visible {
+    outline: 2px solid var(--role-primary);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .nav-actions [data-user] {
+        max-width: 125px;
+    }
+
+    .profile-trigger {
+        padding: 7px 10px;
+        gap: 7px;
+    }
+
+    .profile-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    html[data-account-role]
+    .nav-actions .profile-menu {
+        width: 230px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .profile-menu a,
+    .profile-menu button {
+        font-size: 13px;
+    }
+}

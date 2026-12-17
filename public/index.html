@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Ara | Discover Bhojpur</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #faf9f6;
+  color: #222;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 8%;
+  background: white;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #176b52;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #176b52;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.login-btn, .join-btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.login-btn {
+  background: #f0f4f1;
+  color: #176b52;
+}
+
+.join-btn {
+  background: #176b52;
+  color: white;
+}
+
+.hero {
+  min-height: 530px;
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.15)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXxQvDZ1gNEiJvbziaKSL-THU_5yVIhjjahQtMSqhrdUfI7gA8");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  max-width: 650px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.search {
+  background: white;
+  padding: 8px;
+  display: flex;
+  max-width: 550px;
+  border-radius: 8px;
+}
+
+.search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.search button {
+  background: #176b52;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+section {
+  padding: 65px 8%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 10px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+}
+
+.section-heading span {
+  color: #176b52;
+}
+
+.section-heading a {
+  color: #176b52;
+  text-decoration: none;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.category {
+  background: white;
+  padding: 28px 15px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #00000008;
+  transition: .3s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.category:hover {
+  transform: translateY(-5px);
+}
+
+.category.active {
+  border-color: #176b52;
+  background: #eaf5ef;
+}
+
+.emoji {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.category h3 {
+  font-size: 16px;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px #0000000c;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  background: #eee;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-content small {
+  color: #176b52;
+  font-weight: 600;
+}
+
+.card-content h3 {
+  margin: 10px 0;
+  font-size: 21px;
+}
+
+.card-content p {
+  color: #777;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+.card-content button {
+  margin-top: 15px;
+  background: #176b52;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.places-message {
+  grid-column: 1 / -1;
+  padding: 20px;
+  text-align: center;
+  color: #777;
+}
+
+footer {
+  background: #123d32;
+  color: white;
+  padding: 45px 8%;
+  text-align: center;
+}
+
+footer p {
+  color: #c4d8d0;
+  margin-top: 12px;
+}
+
+@media(max-width: 1000px) {
+  nav {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+
+  .categories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 800px) {
+  .places {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  .places {
+    grid-template-columns: 1fr;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    min-height: 450px;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+}
+
+
+.admin-btn {
+  padding: 11px 18px;
+  background: #123d32;
+  color: white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+  transition: .3s;
+}
+
+.admin-btn:hover {
+  background: #176b52;
+  color: white;
+}
+
+</style>
+<link rel="stylesheet" href="auth-nav.css">
+<link rel="stylesheet" href="/site-live.css">
+</head>
+
+<body>
+
+
+<nav>
+  <div class="logo">EXPLORE ARA.</div>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#places">Places</a>
+    <a href="#food">Food</a>
+    <a href="#hotels">Hotels</a>
+    <a href="#events">Events</a>
+  </div>
+
+  <div class="nav-actions">
+    <a href="/my-places.html" class="join-btn" data-my-places hidden>My Places / Add Place</a>
+    <a href="/admin.html" class="admin-btn" data-admin hidden>Admin Panel</a>
+    <a href="/approvals.html" class="admin-btn" data-approvals hidden>Approvals</a>
+    <a href="/users.html" class="admin-btn" data-manage-users hidden>Manage Users</a>
+    <a href="login.html" class="login-btn" data-login>Login</a>
+    <a href="login.html?mode=signup" class="join-btn" data-signup>Join Us</a>
+    <span data-user hidden></span>
+    <button type="button" class="login-btn" data-logout hidden>Logout</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+
+  <h1>Discover the Beauty of Ara.</h1>
+
+  <p>
+    Explore history, culture, food and hidden gems of Bhojpur.
+  </p>
+
+  <div class="search">
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="Search places in Ara..."
+    >
+    <button onclick="searchPlaces()">Search</button>
+  </div>
+
+</header>
+<div id="ara-weather" class="ara-weather" aria-label="Ara weather"></div>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+  <div class="section-heading">
+    <h2>Explore Categories</h2>
+    <span>Discover more →</span>
+  </div>
+
+  <div class="categories">
+
+    <div class="category active" data-category="all"
+      onclick="filterCategory('all')">
+      <div class="emoji">🌍</div>
+      <h3>All Places</h3>
+    </div>
+
+    <div class="category" data-category="Historical"
+      onclick="filterCategory('Historical')">
+      <div class="emoji">🏛️</div>
+      <h3>Historical Places</h3>
+    </div>
+
+    <div class="category" data-category="Religious"
+      onclick="filterCategory('Religious')">
+      <div class="emoji">🛕</div>
+      <h3>Temples</h3>
+    </div>
+
+    <div class="category" data-category="Food"
+      onclick="filterCategory('Food')">
+      <div class="emoji">🍽️</div>
+      <h3>Local Food</h3>
+    </div>
+
+    <div class="category" data-category="Shops" onclick="filterCategory('Shops')"><div class="emoji">🛍️</div><h3>Shops</h3></div>
+
+    <div class="category" data-category="Educational"
+      onclick="filterCategory('Educational')">
+      <div class="emoji">🎓</div>
+      <h3>Educational</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- POPULAR DESTINATIONS -->
+
+<section id="places">
+
+  <div class="section-heading">
+    <h2>Popular Destinations</h2>
+    <a href="places.html">View All Places →</a>
+  </div>
+
+  <div class="places" id="placesContainer">
+    <p class="places-message">Loading places...</p>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="section-heading">
+    <h2>Explore. Experience. Remember.</h2>
+  </div>
+
+  <p style="line-height:1.8;color:#666">
+    Explore Ara is a platform to discover the culture,
+    history, destinations and local businesses of Ara
+    and the Bhojpur region of Bihar.
+  </p>
+
+</section>
+
+<!-- FOOD -->
+
+<section id="food">
+
+  <div class="section-heading">
+    <h2>Explore Local Food</h2>
+    <span>Discover Taste →</span>
+  </div>
+
+  <div class="places">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=700"
+        alt="Litti Chokha">
+      <div class="card-content">
+        <small>LOCAL SPECIALITY</small>
+        <h3>Litti Chokha</h3>
+        <p>Experience a traditional Bihari food speciality.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700"
+        alt="Samosa">
+      <div class="card-content">
+        <small>STREET FOOD</small>
+        <h3>Samosa & Snacks</h3>
+        <p>Discover popular local snacks and street food.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=700"
+        alt="Bihari Cuisine">
+      <div class="card-content">
+        <small>TRADITIONAL FOOD</small>
+        <h3>Bihari Cuisine</h3>
+        <p>Explore traditional dishes and local flavours.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOTELS -->
+
+<section id="hotels">
+
+  <div class="section-heading">
+    <h2>Where To Stay?</h2>
+    <span>Explore Hotels →</span>
+  </div>
+
+  <div class="places">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700"
+        alt="Hotel">
+      <div class="card-content">
+        <small>ACCOMMODATION</small>
+        <h3>Hotels in Ara</h3>
+        <p>Discover hotels and accommodation options.</p>
+        <button class="join-btn"
+          onclick="alert('Hotel details coming soon!')">
+          Explore Hotels
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=700"
+        alt="Premium Stay">
+      <div class="card-content">
+        <small>STAY & COMFORT</small>
+        <h3>Premium Stays</h3>
+        <p>Find comfortable places for your visit.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=700"
+        alt="Guest House">
+      <div class="card-content">
+        <small>TRAVEL</small>
+        <h3>Guest Houses</h3>
+        <p>Explore affordable accommodation options.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EVENTS -->
+
+<section id="events">
+
+  <div class="section-heading">
+    <h2>Events & Festivals</h2>
+    <span>Explore More →</span>
+  </div>
+
+  <div class="places">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1604608672516-9f9c5c9f5e5d?w=700"
+        alt="Festival">
+      <div class="card-content">
+        <small>FESTIVAL</small>
+        <h3>Local Festivals</h3>
+        <p>Discover festivals and cultural celebrations.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700"
+        alt="Community Events">
+      <div class="card-content">
+        <small>COMMUNITY</small>
+        <h3>Local Events</h3>
+        <p>Explore events happening around Bhojpur.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700"
+        alt="Cultural Programs">
+      <div class="card-content">
+        <small>ENTERTAINMENT</small>
+        <h3>Cultural Programs</h3>
+        <p>Discover music, art and cultural programs.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <h2>EXPLORE ARA.</h2>
+  <p>Discover Ara. Experience Bhojpur.</p>
+  <p>© 2026 Explore Ara. All Rights Reserved.</p>
+</footer>
+
+<!-- API SCRIPT -->
+
+<script src="script.js"></script>
+
+<!-- MAIN SCRIPT -->
+
+<script>
+
+// CATEGORY FILTER
+function filterCategory(category) {
+
+  selectedCategory = category || "all";
+
+  document.querySelectorAll(".category").forEach(item => {
+    item.classList.toggle(
+      "active",
+      item.dataset.category === selectedCategory
+    );
+  });
+
+  displayPlaces();
+
+  document.getElementById("places").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// SEARCH
+function searchPlaces() {
+  displayPlaces();
+
+  document.getElementById("places").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// SEARCH ON ENTER
+document.getElementById("searchInput")
+.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    searchPlaces();
+  }
+});
+
+</script>
+
+<script src="auth-nav.js" defer></script>
+<script src="/site-live.js" defer></script>
+</body>
+</html>

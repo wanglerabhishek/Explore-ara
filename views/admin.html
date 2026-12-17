@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Ara | Admin Panel</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #222;
+}
+
+/* COMMON NAVBAR - ONLY ONE NAVBAR */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 2px 10px #00000008;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #176b52;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #176b52;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.login-btn, .join-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    width: auto;
+    margin-top: 0;
+}
+
+.login-btn {
+    background: #f0f4f1;
+    color: #176b52;
+}
+
+.join-btn {
+    background: #176b52;
+    color: white;
+}
+
+.admin-btn {
+    padding: 11px 18px;
+    background: #123d32;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    transition: .3s;
+}
+
+.admin-btn:hover {
+    background: #176b52;
+    color: white;
+}
+
+/* ADMIN FORM */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.form-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+.form-box h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #142d4e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.places-list {
+    margin-top: 35px;
+}
+
+.place-item {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #142d4e;
+}
+
+.place-item p {
+    margin-top: 8px;
+    color: #666;
+}
+
+.place-image, #imagePreview {
+    width: 100%;
+    max-width: 280px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+#imagePreview {
+    display: none;
+}
+
+.edit-btn {
+    background: #198754;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.cancel-btn {
+    background: #6c757d;
+}
+
+.hint {
+    color: #777;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .nav-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width:600px) {
+    .form-box {
+        padding: 20px;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-actions {
+        gap: 8px;
+    }
+}
+</style>
+<link rel="stylesheet" href="auth-nav.css">
+</head>
+
+<body>
+
+<!-- ONE COMMON NAVBAR -->
+
+<nav>
+
+    <a href="index.html" class="logo">
+        EXPLORE ARA.
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="places.html">Places</a>
+        <a href="index.html#food">Food</a>
+        <a href="index.html#hotels">Hotels</a>
+        <a href="index.html#events">Events</a>
+    </div>
+
+    <div class="nav-actions">
+    <a href="/my-places.html" class="join-btn" data-my-places hidden>My Places / Add Place</a>
+    <a href="/admin.html" class="admin-btn" data-admin hidden>Admin Panel</a>
+    <a href="/approvals.html" class="admin-btn" data-approvals hidden>Approvals</a>
+    <a href="/users.html" class="admin-btn" data-manage-users hidden>Manage Users</a>
+    <a href="login.html" class="login-btn" data-login>Login</a>
+    <a href="login.html?mode=signup" class="join-btn" data-signup>Join Us</a>
+    <span data-user hidden></span>
+    <button type="button" class="login-btn" data-logout hidden>Logout</button>
+  </div>
+
+</nav>
+
+<!-- ADMIN MAIN CONTENT -->
+
+<main class="container">
+    <section class="form-box" style="margin-bottom:22px"><h2>Review user submissions</h2><p class="subtitle">Approve, edit or reject submitted shops and places before publication.</p><a class="admin-btn" href="/approvals.html">Open approval queue</a></section>
+
+    <section class="form-box">
+
+        <h2 id="formTitle">Add New Place</h2>
+        <p class="subtitle">Enter destination details.</p>
+
+        <form id="placeForm">
+
+            <div class="form-group">
+                <label for="name">Place Name</label>
+                <input type="text" id="name" required maxlength="255">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" required maxlength="255">
+            </div>
+
+            <div class="form-group">
+                <label for="category_id">Category</label>
+                <select id="category_id" required>
+                    <option value="">Select Category</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="image_url">Place Image URL</label>
+                <input
+                    type="url"
+                    id="image_url"
+                    placeholder="https://example.com/image.jpg"
+                >
+
+                <p class="hint">Paste direct image URL here.</p>
+
+                <img id="imagePreview" alt="Image Preview">
+            </div>
+
+            <button type="submit" id="submitBtn">
+                Add Place
+            </button>
+
+            <button
+                type="button"
+                id="cancelEditBtn"
+                class="cancel-btn"
+                hidden>
+                Cancel Edit
+            </button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+    <section class="places-list">
+
+        <h2>Existing Places</h2>
+
+        <div id="places-container">
+            Loading places...
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+"use strict";
+
+const API_URL = "/api/places";
+const CATEGORY_URL = "/api/categories";
+
+let allPlaces = [];
+let categories = [];
+let editingId = null;
+
+const form = document.getElementById("placeForm");
+const message = document.getElementById("message");
+const categorySelect = document.getElementById("category_id");
+const imageInput = document.getElementById("image_url");
+const imagePreview = document.getElementById("imagePreview");
+const submitBtn = document.getElementById("submitBtn");
+const cancelEditBtn = document.getElementById("cancelEditBtn");
+const placesContainer = document.getElementById("places-container");
+
+// MESSAGE
+function showMessage(text, error = false) {
+    message.textContent = text;
+    message.style.color = error ? "red" : "green";
+}
+
+// API RESPONSE
+async function getResponse(response) {
+    const text = await response.text();
+
+    let data = {};
+
+    try {
+        data = text ? JSON.parse(text) : {};
+    } catch {
+        throw new Error("Server ne invalid response diya.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.message || "Something went wrong.");
+    }
+
+    return data;
+}
+
+// VALIDATE IMAGE URL
+function validImageURL(value) {
+    if (!value) return true;
+
+    try {
+        const url = new URL(value);
+
+        return (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        );
+
+    } catch {
+        return false;
+    }
+}
+
+// IMAGE PREVIEW
+imageInput.addEventListener("input", function() {
+    const url = imageInput.value.trim();
+
+    imagePreview.style.display = "none";
+    imagePreview.removeAttribute("src");
+
+    if (!url) return;
+
+    if (!validImageURL(url)) {
+        showMessage("Please enter a valid image URL.", true);
+        return;
+    }
+
+    imagePreview.src = url;
+});
+
+imagePreview.addEventListener("load", function() {
+    imagePreview.style.display = "block";
+});
+
+imagePreview.addEventListener("error", function() {
+    imagePreview.style.display = "none";
+    showMessage("Image URL load nahi ho raha. Dusra link try karo.", true);
+});
+
+// LOAD CATEGORIES
+async function loadCategories() {
+    categorySelect.innerHTML =
+        '<option value="">Loading categories...</option>';
+
+    try {
+        const response = await fetch(CATEGORY_URL);
+        const data = await getResponse(response);
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid category data.");
+        }
+
+        categories = data;
+
+        categorySelect.innerHTML =
+            '<option value="">Select Category</option>';
+
+        categories.forEach(category => {
+            const option = document.createElement("option");
+
+            option.value = category.id;
+            option.textContent = category.name;
+
+            categorySelect.appendChild(option);
+        });
+
+        if (categories.length === 0) {
+            showMessage("Database mein koi category nahi hai.", true);
+        }
+
+    } catch(error) {
+        categorySelect.innerHTML =
+            '<option value="">Category unavailable</option>';
+
+        showMessage("Category Error: " + error.message, true);
+    }
+}
+
+// LOAD PLACES
+async function loadPlaces() {
+    placesContainer.textContent = "Loading places...";
+
+    try {
+        const response = await fetch(API_URL);
+        const data = await getResponse(response);
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid places data.");
+        }
+
+        allPlaces = data;
+        displayPlaces();
+
+    } catch(error) {
+        placesContainer.textContent =
+            "Unable to load places: " + error.message;
+    }
+}
+
+// DISPLAY PLACES
+function displayPlaces() {
+    placesContainer.replaceChildren();
+
+    if (allPlaces.length === 0) {
+        placesContainer.textContent = "No places available.";
+        return;
+    }
+
+    allPlaces.forEach(place => {
+        const card = document.createElement("div");
+        card.className = "place-item";
+
+        const title = document.createElement("h3");
+        title.textContent = place.name || "Unnamed Place";
+
+        const description = document.createElement("p");
+        description.textContent =
+            place.description || "No description";
+
+        const category = document.createElement("p");
+        category.textContent =
+            "Category: " + (place.category_name || "General");
+
+        const location = document.createElement("p");
+        location.textContent =
+            "Location: " + (place.location || "Not available");
+
+        card.append(title, description, category, location);
+
+        if (place.image_url && validImageURL(place.image_url)) {
+            const img = document.createElement("img");
+
+            img.className = "place-image";
+            img.src = place.image_url;
+            img.alt = place.name || "Place image";
+            img.loading = "lazy";
+
+            img.onerror = function() {
+                this.style.display = "none";
+            };
+
+            card.appendChild(img);
+        }
+
+        const editBtn = document.createElement("button");
+
+        editBtn.type = "button";
+        editBtn.className = "edit-btn";
+        editBtn.textContent = "Edit Place";
+
+        editBtn.addEventListener("click", () => {
+            editPlace(place.id);
+        });
+
+        const deleteBtn = document.createElement("button");
+
+        deleteBtn.type = "button";
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "Delete Place";
+
+        deleteBtn.addEventListener("click", () => {
+            deletePlace(place.id);
+        });
+
+        card.append(editBtn, deleteBtn);
+        placesContainer.appendChild(card);
+    });
+}
+
+// ADD / UPDATE PLACE
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const placeData = {
+        name: document.getElementById("name").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        category_id: Number(categorySelect.value),
+        image_url: imageInput.value.trim() || null
+    };
+
+    if (
+        !placeData.name ||
+        !placeData.location ||
+        !placeData.category_id
+    ) {
+        showMessage("Please fill all required fields.", true);
+        return;
+    }
+
+    const categoryExists = categories.some(category =>
+        Number(category.id) === placeData.category_id
+    );
+
+    if (!categoryExists) {
+        showMessage("Please select a valid category.", true);
+        return;
+    }
+
+    if (!validImageURL(placeData.image_url)) {
+        showMessage("Please enter a valid image URL.", true);
+        return;
+    }
+
+    submitBtn.disabled = true;
+
+    try {
+        const url = editingId
+            ? `${API_URL}/${editingId}`
+            : API_URL;
+
+        const method = editingId ? "PUT" : "POST";
+
+        const response = await fetch(url, {
+            method: method,
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(placeData)
+        });
+
+        const result = await getResponse(response);
+
+        showMessage(
+            result.message ||
+            (editingId
+                ? "Place updated successfully!"
+                : "Place added successfully!")
+        );
+
+        resetForm();
+
+        await loadPlaces();
+
+    } catch(error) {
+        showMessage(error.message, true);
+
+    } finally {
+        submitBtn.disabled = false;
+    }
+});
+
+// EDIT PLACE
+function editPlace(id) {
+    const place = allPlaces.find(item =>
+        Number(item.id) === Number(id)
+    );
+
+    if (!place) {
+        showMessage("Place not found.", true);
+        return;
+    }
+
+    editingId = Number(id);
+
+    document.getElementById("formTitle").textContent =
+        "Edit Place";
+
+    document.getElementById("name").value =
+        place.name || "";
+
+    document.getElementById("description").value =
+        place.description || "";
+
+    document.getElementById("location").value =
+        place.location || "";
+
+    categorySelect.value =
+        String(place.category_id || "");
+
+    imageInput.value =
+        place.image_url || "";
+
+    imagePreview.style.display = "none";
+    imagePreview.removeAttribute("src");
+
+    if (place.image_url && validImageURL(place.image_url)) {
+        imagePreview.src = place.image_url;
+    }
+
+    submitBtn.textContent = "Update Place";
+    cancelEditBtn.hidden = false;
+
+    showMessage("Editing: " + place.name);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// RESET FORM
+function resetForm() {
+    form.reset();
+
+    editingId = null;
+
+    document.getElementById("formTitle").textContent =
+        "Add New Place";
+
+    submitBtn.textContent = "Add Place";
+
+    cancelEditBtn.hidden = true;
+
+    imagePreview.removeAttribute("src");
+    imagePreview.style.display = "none";
+}
+
+// CANCEL EDIT
+cancelEditBtn.addEventListener("click", function() {
+    resetForm();
+    showMessage("Edit cancelled.");
+});
+
+// DELETE PLACE
+async function deletePlace(id) {
+    const place = allPlaces.find(item =>
+        Number(item.id) === Number(id)
+    );
+
+    const placeName = place
+        ? place.name
+        : "this place";
+
+    const confirmed = confirm(
+        `Are you sure you want to delete ${placeName}?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE"
+        });
+
+        const result = await getResponse(response);
+
+        if (editingId === Number(id)) {
+            resetForm();
+        }
+
+        showMessage(
+            result.message || "Place deleted successfully!"
+        );
+
+        await loadPlaces();
+
+    } catch(error) {
+        showMessage(error.message, true);
+    }
+}
+
+// INITIALIZE
+async function initialize() {
+    await Promise.all([
+        loadCategories(),
+        loadPlaces()
+    ]);
+}
+
+initialize();
+
+</script>
+
+<script src="auth-nav.js" defer></script>
+</body>
+</html>

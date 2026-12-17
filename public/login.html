@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Explore Ara</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#20352d;font-family:'Segoe UI',Arial,sans-serif;min-height:100vh}header{background:#fff;padding:20px max(5%,24px);display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #e5ebe5}a{color:#176b52;text-decoration:none}a:hover{text-decoration:underline}.logo{font-size:24px;font-weight:800;letter-spacing:-.6px}main{max-width:1040px;margin:55px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;min-height:570px}.intro{border-radius:24px 0 0 24px;padding:48px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#123d32,#176b52);color:white;position:relative;overflow:hidden}.intro:after{content:'';position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border:1px solid #ffffff38;border-radius:50%;box-shadow:0 0 0 45px #ffffff0d,0 0 0 90px #ffffff0a;pointer-events:none}.intro h1{font-size:clamp(36px,5vw,55px);line-height:1.08;margin:18px 0;letter-spacing:-1.8px}.intro p{color:#d8e9e0;line-height:1.7;max-width:320px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px}.panel{background:white;border-radius:0 24px 24px 0;padding:44px;box-shadow:0 12px 45px #173c3210;display:flex;flex-direction:column;justify-content:center}.panel h2{font-size:32px;margin:0 0 8px;letter-spacing:-.7px}.muted{color:#64736b;font-size:14px;line-height:1.55;margin:0 0 22px}.tabs{display:flex;background:#f0f4f1;border-radius:9px;padding:4px;margin-bottom:24px;gap:4px}.tabs button{flex:1;padding:10px;border:0;background:transparent;color:#52665b;border-radius:7px;font:inherit;cursor:pointer}.tabs button[aria-pressed=true]{background:#fff;color:#176b52;font-weight:700;box-shadow:0 1px 5px #00000012}label{display:block;font-size:14px;font-weight:600;margin:0 0 7px}.field{margin-bottom:17px}input{width:100%;padding:13px 14px;font:inherit;border:1px solid #d4ded7;border-radius:8px;outline-color:#176b52;min-width:0}.password{position:relative}.password input{padding-right:68px}.show{position:absolute;right:8px;top:6px;bottom:6px;background:none;border:0;color:#176b52;font-weight:600;cursor:pointer;padding:0 8px}.submit{width:100%;padding:14px;background:#176b52;color:#fff;border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;margin-top:3px}.submit:hover{background:#12523f}.submit:disabled{opacity:.6;cursor:wait}.message{font-size:14px;line-height:1.5;color:#b42318;min-height:21px;margin:10px 0;overflow-wrap:anywhere}.message.ok{color:#176b52}.fine{font-size:12px;color:#64736b;line-height:1.5;margin:8px 0 0}footer{text-align:center;font-size:13px;color:#64736b;padding:10px 20px 30px}[hidden]{display:none!important}@media(max-width:750px){main{grid-template-columns:1fr;margin:24px auto;padding:0 16px}.intro{border-radius:18px 18px 0 0;padding:28px;min-height:220px}.intro .bottom{display:none}.intro h1{font-size:36px}.panel{border-radius:0 0 18px 18px;padding:28px}.logo{font-size:20px}}
+</style>
+<script src="login.js" defer></script>
+<link rel="stylesheet" href="/site-live.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">EXPLORE ARA.</a><a href="index.html">← Back to home</a></header>
+<main>
+<section class="intro"><div><div class="eyebrow">DISCOVER • EXPERIENCE • EXPLORE</div><h1>Your next discovery starts here.</h1><p>Explore the history, culture, local food and hidden gems of Ara and Bhojpur.</p></div><div class="bottom"><div class="eyebrow">EXPLORE ARA.</div><p>A place for curious travellers and local discoveries.</p></div></section>
+<section class="panel"><h2 id="title">Welcome back</h2><p class="muted" id="subtitle">Sign in to your Explore Ara account.</p>
+<div class="tabs" aria-label="Account options"><button id="loginTab" type="button" aria-pressed="true">Login</button><button id="signupTab" type="button" aria-pressed="false">Sign up</button></div>
+<form id="authForm" method="post" action="/api/auth/login">
+<div class="field" id="nameField" hidden><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your name"></div>
+<div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+<div class="field"><label for="password">Password</label><div class="password"><input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" maxlength="128" required><button class="show" type="button" id="showPassword" aria-pressed="false">Show</button></div><p class="fine" id="passwordHint" hidden>Use at least 8 characters. Avoid reusing a password from another website.</p></div>
+<button type="submit" class="submit" id="submitBtn">Login</button><p id="message" class="message" role="status" aria-live="polite"></p>
+</form>
+<p class="fine">You can explore public destinations without an account.</p></section>
+</main><footer>© 2026 Explore Ara. All rights reserved.</footer>
+<script src="/site-live.js" defer></script>
+</body></html>
