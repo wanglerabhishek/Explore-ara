@@ -44,7 +44,7 @@ app.get('/admin.html',async(req,res)=>{
   res.sendFile(path.join(__dirname,'views','admin.html'));
 });
 app.get('/Index.html',(req,res,next)=>{if(req.path==='/Index.html')return res.redirect('/index.html');next();});
-app.use(express.static(path.join(__dirname,'public')));
+app.use(express.static(path.join(__dirname,'..','frontend','public')));
 app.use('/api',(req,res)=>res.status(404).json({message:'API route not found.'}));
 app.use((error,req,res,next)=>{
   if(res.headersSent)return next(error);
